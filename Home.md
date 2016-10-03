@@ -1,27 +1,28 @@
-# Welcome to the NaplesWorkshop2016 wiki!
+# Welcome to the Bern Trinity Workshop Wiki!
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/rnaseq_logo.jpg" width=600 />
-
-Visit the workshop website at: <http://rnaseqworkshop2016.evosexdevo.eu/>
 
 # Agenda
 
-## Day 1 - Tuesday, 08 June 2016
+## Day 1:
+Morning:  Intro to RNA-Seq and transcriptome analysis
+*  lecture on intro to rna-seq and the Trinity algorithm for transcript reconstruction
+*  practical: evaluation of NGS read quality
+*  practical: in silico normalization of reads
+*  practical: trinity assembly
 
-[UNIX review](Day_1).
-
-[BASH scripting tutorial](http://www.spinfo.it/bioinflesson2/)
-
-## Day 2 - Wednesday, 08 June 2016
-
-[NGS read quality assessment, Transcriptome assembly, and reads mapping](Day_2).
-
-
-## Day 3 - Thursday, 09 June 2016
-
-[Expression analysis and functional annotation](Day_3).
+Afternoon: Expression Quantitation and Assembly Quality Assessment
+*  lecture on expression quantitation
+*  practical: using RSEM and kallisto for expression quantitation
+*  practical: evaluating transcript assembly quality
 
 
-## Day 4 - Friday, 10 June 2016
+## Day 2:
+Morning: Differential expression analysis
+*  lecture on differential expression analysis and the importance of statistics
+*  practical: using edgeR to identify DE transcripts and genes
+*  practical: transcript clustering
 
-[Transcript clustering and functional enrichment](Day_4).
+Afternoon: Transcript functional annotation and DE cluster functional enrichment studies
+*  lecture on transcript functional annotation
+*  practical: using Trinotate to functionally annotate transcripts and genes
+*  practical: using goseq to identify functional enrichments of DE clusters
