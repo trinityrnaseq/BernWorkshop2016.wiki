@@ -131,8 +131,6 @@ Just to get some experience in running Trimmomatic, try executing it on our samp
     TrimmomaticPE: Completed successfully
 
 
-
-
 Running FASTQC on the quality-trimmed reads
 Normally, after quality trimming, you would confirm the improved read quality statistics by running FASTQC on the quality-trimmed reads.  For example:
 
@@ -379,7 +377,7 @@ Another very useful metric in evaluating your assembly is to assess the number o
 
 
     % blastx -query Trinity.fasta \
-             -db /usr/local/data/mini_dbs/sprot.mini.pep -out blastx.outfmt6 \
+             -db ~/shared_ro/dbs/sprot.mini.pep -out blastx.outfmt6 \
              -evalue 1e-20 -num_threads 2 -max_target_seqs 1 -outfmt 6
 
 
@@ -387,7 +385,7 @@ The above blastx command will have generated an output file 'blastx.outfmt6', st
 
     % $TRINITY_HOME/util/analyze_blastPlus_topHit_coverage.pl \
                  blastx.outfmt6 Trinity.fasta \
-                 /usr/local/data/mini_dbs/sprot.mini.pep | column -t
+                 ~/shared_ro/dbs/sprot.mini.pep | column -t
 
 .
 
