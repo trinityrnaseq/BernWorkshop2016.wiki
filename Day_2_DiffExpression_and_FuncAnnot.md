@@ -237,7 +237,6 @@ Later we'll explore how we can identify the transcripts that cluster according t
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
 
-
 Now we have a bunch of transcript sequences and have identified some subset of them that appear to be biologically interesting in that they're 
 differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more about Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
 
@@ -248,7 +247,7 @@ Let's make sure that we're back in our 'workspace' directory:
 
 .
 
-    /home/{your_username}/workspace
+    /home/training/workspace
 
 
 
@@ -289,7 +288,6 @@ You'll now find a number of output files containing 'transdecoder' in their name
     Trinity.fasta.transdecoder.bed
     Trinity.fasta.transdecoder.cds
     Trinity.fasta.transdecoder.gff3
-    Trinity.fasta.transdecoder.mRNA
     Trinity.fasta.transdecoder.pep    
     Trinity.fasta.transdecoder_dir/
 
@@ -346,25 +344,24 @@ This .pep file will be used for various sequence homology and other bioinformati
 
 Earlier, we ran blastx against our mini SWISSPROT datbase to identify likely full-length transcripts.  Let's run blastx again to capture likely homolog information, and we'll lower our E-value threshold to 1e-5 to be less stringent than earlier.
 
-    % blastx -db /usr/local/data/mini_dbs/sprot.mini.pep \
+    % blastx -db ~/shared_ro/dbs/sprot.mini.pep \
              -query Trinity.fasta -num_threads 2 \
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastx.outfmt6
 
->Note, blastx might take ~10 minutes to complete for this assembly.  Also, you would normally search the full swissprot dtaabase. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
+>Note, blastx might take ~10 minutes to complete for this assembly.  Also, you would normally search the full swissprot database. Here we're searching a small relevant subset of Swissprot just to speed up the search in this workshop setting.
 
 Now, let's look for sequence homologies by just searching our predicted protein sequences rather than using the entire transcript as a target:
 
-
     % blastp -query Trinity.fasta.transdecoder.pep \
-             -db /usr/local/data/mini_dbs/sprot.mini.pep -num_threads 2 \
+             -db ~/shared_ro/dbs/sprot.mini.pep -num_threads 2 \
              -max_target_seqs 1 -outfmt 6 -evalue 1e-5 \
               > swissprot.blastp.outfmt6
 
 Using our predicted protein sequences, let's also run a HMMER search against the Pfam database, and identify conserved domains that might be indicative or suggestive of function:
 
     % hmmscan --cpu 2 --domtblout TrinotatePFAM.out \
-              /usr/local/data/Pfam-A.hmm \
+              ~/shared_ro/dbs/Pfam-A.hmm \
               Trinity.fasta.transdecoder.pep > pfam.log
 
 >Note, hmmscan might also take about 5 to 10 minutes to complete.
@@ -375,7 +372,8 @@ The signalP and tmhmm software tools are very useful for predicting signal pepti
 
 To predict signal peptides, run signalP like so:
 
-    % signalp -f short -n signalp.out Trinity.fasta.transdecoder.pep > sigP.log
+    %  /usr/local/bin/signalp-4.1/signalp \
+       -f short -n signalp.out Trinity.fasta.transdecoder.pep > sigP.log
 
 Take a look at the output file:
 
@@ -394,7 +392,8 @@ Take a look at the output file:
 
 To predict transmembrane domain predictions, run tmhmm like so:
 
-    % tmhmm --short < Trinity.fasta.transdecoder.pep > tmhmm.out
+    %  /usr/local/bin/tmhmm-2.0c/bin/tmhmm \
+          --short < Trinity.fasta.transdecoder.pep > tmhmm.out
 
 Take a look at the output:
 
@@ -410,8 +409,7 @@ Those entries that have results contain output like so 'Topology=o5-24i59-78o88-
 
 ## Preparing and Generating a Trinotate Annotation Report
 
-Generating a Trinotate annotation report involves first loading all of our bioinformatics computational results into a Trinotate SQLite database. The Trinotate software provides a boilerplate SQLite database called 'Trinotate.sqlite' that comes pre-populated with a lot of generic data about SWISSPROT records and Pfam domains (and is a pretty large file consuming several GB).  Below, we'll populate this database with all of our bioinformatics computes and our expression data.  You'll find your 'Trinotate.sqlite' database in your base working directory for this workshop (ie. '/..../KrumlovTrinityWorkshopJan2016/Trinotate.sqlite').
-
+Generating a Trinotate annotation report involves first loading all of our bioinformatics computational results into a Trinotate SQLite database. The Trinotate software provides a boilerplate SQLite database called 'Trinotate.sqlite' that comes pre-populated with a lot of generic data about SWISSPROT records and Pfam domains.  Below, we'll populate this database with all of our bioinformatics computes and our expression data.  
 
 ### Preparing Trinotate (loading the database)
 
@@ -420,13 +418,13 @@ As a sanity check, be sure you're currently located in your 'Trinotate/' working
     % pwd
 .
 
-    /home/{user_name}/workspace/Trinotate
+    /home/training/workspace/Trinotate
 
 Trinotate stores data into an SQLite relational database. A 'boilerplate' database is available that comes preloaded with functional data from swissprot, pfam, and other data sources.  
 
 Copy the boilerplate database over to your Trinotate/ area:
 
-    %  cp /usr/local/src/Trinotate/sample_data/Trinotate.boilerplate.sqlite Trinotate.sqlite
+    %  cp ~/shared_ro/Trinotate_v3.sqlite Trinotate.sqlite
 
 Next, load your Trinotate.sqlite database with your Trinity transcripts and predicted protein sequences:
     
