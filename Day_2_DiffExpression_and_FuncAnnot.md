@@ -83,19 +83,19 @@ You should be viewing a multi-page pdf report file, where the views are in the f
 
     Counts of reads mapping to transcripts (page 1/4):
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/sum_replicate_frag_counts.png" width=450 />  
 
     Pairwise scatter plot of log2(read counts) per transcript (page 2/4):
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_scatter_plots.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/replicate_pairwise_scatter_plots.png" width=450 />
 
     Pairwise MA plots (M = log2(avg. read counts), A = log2(difference in read counts)) (page 3/4):
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_pairwise_MA_plots.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/replicate_pairwise_MA_plots.png" width=450 />
 
     Pearson correlation between log2(replicate counts) (page 4/4):
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/replicate_correlation_heatmap.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/replicate_correlation_heatmap.png" width=450 />
 
 ### Compare your replicates across all samples
 
@@ -109,7 +109,7 @@ This should generate a heatmap. (use 'ls -ltr' to find the name of the file, whi
 
     % xpdf Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_cor_heatmap.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/sample_cor_heatmap.png" width=450 />
 
 Ideally, you should see that your replicates are well correlated and cluster together according to sample type, being more similar to each other than to the different samples.  This will generally be the case when the signal in the data is strong.  
 
@@ -121,7 +121,7 @@ Another powerful technique for comparing samples and replicates is to use Princi
 
 This generates a pdf file containing the PCA plots.  Find it by 'ls -ltr' and view it using 'xpdf':
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/sample_pca_plot.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/sample_pca_plot.png" width=450 />
 
 PCA is one of the best ways to identify potentially confounding effects in your data.  If your replicates do not cluster according to sample and instead cluster according to some other aspect such as by the person who processed the replicates, the machine the replicates were sequenced on, etc., then you have batch effects that will need to be accounted for.  It's best to avoid potential batch effects whenever and wherever possible.
 
@@ -178,7 +178,7 @@ The EdgeR analysis above generated both MA and Volcano plots based on these data
 
     %  xpdf edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/MA_volcano_plot.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/MA_volcano_plot.png" width=450 />
 
 
 The red data points correspond to all those features that were identified as being significant with an FDR <= 0.05.
@@ -222,7 +222,7 @@ Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.cent
 
      % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap.png" width=450 />
 
 
 The expression values are plotted in log2 space and mean-centered (mean expression value for each feature is subtracted from each of its expression values in that row), and shows upregulated expression as yellow and downregulated expression as purple. The data used to generate this heatmap is in file 'diffExpr.P1e-3_C2.matrix.log2.centered.dat' (note the very similar name to the heatmap pdf file). 
@@ -240,7 +240,7 @@ Examine which files were just generated via 'ls -ltr' and view the most recently
     %   xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
 
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
 
 
 Later (tomorrow) we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
@@ -532,13 +532,13 @@ Now, visit the following URL in Google Chrome: <http://your_assigned_IP_address:
 
 You should see a web form like so:
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotateWeb_entrypoint.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/trinotateWeb_entrypoint.png" width=450 />
 
 In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/(your_username)/workspace/Trinotate/Trinotate.sqlite").  Click 'Submit'.
 
 You should now have TrinotateWeb running and serving the content in your Trinotate database:
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotateWeb_homepage.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/trinotateWeb_homepage.png" width=450 />
 
 Take some time to click the various tabs and explore what's available.
 
@@ -562,7 +562,7 @@ And take another look at the heatmap of clustered transcript expression profiles
 
     % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
  
 The transcript expression profile clustering on the left side of the heatmap defines several large clusters of transcripts that have similar expression patterns across the different samples.
 
@@ -576,9 +576,9 @@ This creates a directory containing the individual transcript clusters, includin
 
      % xpdf diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/my_cluster_plots.pdf
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/expression_clusters.part1.png" width=450 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/expression_clusters.part1.png" width=450 />
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/expression_clusters.part2.png" width=225 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/expression_clusters.part2.png" width=225 />
 
 ## Navigating expression clusters in TrinotateWeb
 
@@ -592,7 +592,7 @@ Import these clusters of transcripts into the Trinotate database like so:
 
 Now, if you restart your TrinotateWeb (see instructions from yesterday), you should find an entry for this set of clusters having been loaded and available for inspection.
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/trinotate_expression_cluster_interface.png" width=600 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/trinotate_expression_cluster_interface.png" width=600 />
 
 ## GOseq to Compute Functional Enrichment of Gene Ontology Categories
 
