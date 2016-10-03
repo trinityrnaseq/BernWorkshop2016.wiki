@@ -14,7 +14,7 @@ For this course we will be using the data from this paper : [“Defining the tra
 
 The data exist on this directory:
 
-    % ls /usr/local/data/rnaseq_data/
+    % ls ~/shared_ro/rnaseq_data/
 
     wt37_rep1_1.fastq
     wt37_rep1_2.fastq
@@ -49,7 +49,7 @@ Before we begin any data processing, create a 'workspace' directory in your home
 
 Next, create shortcuts (symbolic links) to these fastq files for the sake of convenience:
 
-    % ln -s /usr/local/data/rnaseq_data/*fastq .
+    % ln -s ~/shared_ro/rnaseq_data/*fastq .
 
 You can verify that the shortcuts were made by listing the files in long-mode:
 
@@ -57,37 +57,36 @@ You can verify that the shortcuts were made by listing the files in long-mode:
 
 .
 
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep1_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep1_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep1_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep1_2.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep2_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep2_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep2_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep2_2.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep3_1.fastq -> /usr/local/data/rnaseq_data/GSNO_rep3_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 GSNO_rep3_2.fastq -> /usr/local/data/rnaseq_data/GSNO_rep3_2.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep1_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep1_1.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep1_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep1_2.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep2_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep2_1.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep2_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep2_2.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep3_1.fastq -> /usr/local/data/rnaseq_data/ph8_rep3_1.fastq
-    lrwxrwxrwx 1 brian brian 44 May 31 19:54 ph8_rep3_2.fastq -> /usr/local/data/rnaseq_data/ph8_rep3_2.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep1_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep1_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep1_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep1_2.fastq 
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep2_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep2_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep2_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep2_2.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep3_1.fastq -> /usr/local/data/rnaseq_data/wt37_rep3_1.fastq
-    lrwxrwxrwx 1 brian brian 45 May 31 19:54 wt37_rep3_2.fastq -> /usr/local/data/rnaseq_data/wt37_rep3_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep1_1.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep1_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep1_2.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep1_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep2_1.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep2_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep2_2.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep2_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep3_1.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep3_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 GSNO_rep3_2.fastq -> /home/training/shared_ro/rnaseq_data/GSNO_rep3_2.fastq
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep1_1.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep1_1.fastq
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep1_2.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep1_2.fastq
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep2_1.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep2_1.fastq 
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep2_2.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep2_2.fastq
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep3_1.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep3_1.fastq
+    lrwxrwxrwx 1 training training 53 Oct  3 16:13 ph8_rep3_2.fastq -> /home/training/shared_ro/rnaseq_data/ph8_rep3_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep1_1.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep1_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep1_2.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep1_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep2_1.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep2_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep2_2.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep2_2.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep3_1.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep3_1.fastq
+    lrwxrwxrwx 1 training training 54 Oct  3 16:13 wt37_rep3_2.fastq -> /home/training/shared_ro/rnaseq_data/wt37_rep3_2.fastq
 
 For most of the workshop, we will be using these fastq files.
 
 
 ## Environment Setup
 
-For convenience, we'll define the TRINITY_HOME environmental variable
+For convenience, we'll use the TRINITY_HOME environmental variable that points to the directory where Trinity is installed: 
 
-    export TRINITY_HOME=/usr/local/src/trinityrnaseq-2.2.0
+    %  echo $TRINITY_HOME
+.
 
-To make this setting 'permanent', edit your ~/.bashrc file and include a line at the bottom of the file that contains this command.  Now, once you open up a new terminal window, it'll automatically have this setting. You can verify it like so:
-
-    env | grep TRINITY_HOME
+    /usr/local/src/trinityrnaseq-2.2.0
 
 ## Read Quality Assessment
 
