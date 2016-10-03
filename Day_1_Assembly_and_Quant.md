@@ -104,9 +104,7 @@ You can see the files generated as output like so, which lists the files accordi
     -rw-r--r-- 1 brian brian 405767 May 31 20:25 wt37_rep1_1_fastqc.zip
     -rw-r--r-- 1 brian brian 343555 May 31 20:25 wt37_rep1_1_fastqc.html
 
-This generates an html file containing views into the quality of the reads.  You can run the 'firefox' web browser to view the resulting html file like so:
-
-    $ firefox wt37_rep1_1_fastqc.html
+This generates an html file containing views into the quality of the reads.  From your apache browser link, visit your workspace/ directory and view the above html file that was generated.
 
 You should see a report like so:  
 
@@ -161,7 +159,7 @@ Resources to examine:
 Large rna-seq data sets will have a large excess of reads corresponding to moderately and highly expressed transcripts, and these are far more than what are needed for their assembly.  By removing the excess reads, we can lower memory consumption and speed up the assembly process. In silico normalization is an effective way of identifying and removing those excess reads. (link to diginorm).  We have a process integrated into Trinity to perform in silico normalization.  Try running it like so, just for example purposes.  
 
     % $TRINITY_HOME/util/insilico_read_normalization.pl \
-       --seqType fq --JM 5G --max_cov 50 --left wt37_1.P.qtrim --right wt37_2.P.qtrim \
+       --seqType fq --JM 1G --max_cov 50 --left wt37_1.P.qtrim --right wt37_2.P.qtrim \
        --pairs_together --output insil_norm_ex
 
 .
@@ -170,8 +168,8 @@ Large rna-seq data sets will have a large excess of reads corresponding to moder
     1094 / 1879312 = 0.06% reads discarded as likely aberrant based on coverage profiles.
     
     Normalization complete. See outputs: 
-	/home/brian/workspace/insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq
-	/home/brian/workspace/insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq
+	/home/training/workspace/insil_norm_ex/wt37_1.P.qtrim.normalized_K25_C50_pctSD200.fq
+	/home/training/workspace/insil_norm_ex/wt37_2.P.qtrim.normalized_K25_C50_pctSD200.fq
 
 Even with this small 2M set of paired reads, ~40% of the reads were removed as 'excess'.  Note, this process only impacts the moderately and highly expressed transcripts. Any reads corresponding to lowly expressed transcripts should continue to exist in the normalized read sets.
 
@@ -193,9 +191,9 @@ First, take the top 100k reads from each of the paired-ends of one of the sample
 Now run Trinity to assemble those reads:
 
     % $TRINITY_HOME/Trinity --left left.100k.fastq --right right.100k.fastq \
-       --CPU 2 --max_memory 2G --seqType fq --output test_trinity_outdir
+       --CPU 2 --max_memory 1G --seqType fq --output test_trinity_outdir
 
-Running Trinity on this data set may take 10 to 15 minutes.  You'll see it progress through the various stages, starting with Jellyfish to generate the k-mer catalog, then followed by Inchworm to assemble 'draft' contigs, Chrysalis to cluster the contigs and build de Bruijn graphs, and finally Butterfly for tracing paths through the graphs and reconstructing the final isoform sequences. 
+Running Trinity on this data set may take ~10 minutes.  You'll see it progress through the various stages, starting with Jellyfish to generate the k-mer catalog, then followed by Inchworm to assemble 'draft' contigs, Chrysalis to cluster the contigs and build de Bruijn graphs, and finally Butterfly for tracing paths through the graphs and reconstructing the final isoform sequences. 
 
 Running a typical Trinity job requires ~1 hour and ~1G RAM per ~1 million PE reads. You'd normally run it on a high-memory machine and let it churn for hours or days.
 
@@ -236,12 +234,9 @@ First, to avoid confusion, delete your 'test_trinity_outdir/' directory, recursi
 
 Then, copy over the following Trinity assembly to your workspace:
 
-    % cp /usr/local/data/trinity_data/Trinity.fasta .
+    % cp ~/shared_ro/Trinity.fasta .
 
 We'll use this Trinity.fasta file for all further studies below.
-
-
-(***** possibly include bandage ******)
 
 
 ## Evaluating the assembly
@@ -305,7 +300,7 @@ Capture some basic statistics about the Trinity assembly:
 	Total assembled bases: 10359175
 
 
-The total number of reconstructed transcripts should match up identically to what we counted earlier with our simple 'grep | wc' command.  The total number of 'genes' is also reported - and simply involves counting up the number of unique transcript identifier prefixes (without the _i isoform numbers).  When the 'gene' and 'transcript' identifiers differ, it's due to transcripts being reported as alternative isoforms for the same gene.  In our tiny example data set, we unfortunately do not reconstruct any alternative isoforms, and note that alternative splicing in this yeast species may be fairly rare. Tackling an insect or mammal transcriptome would be expected to yeild many alternative isoforms.
+The total number of reconstructed transcripts should match up identically to what we counted earlier with our simple 'grep | wc' command.  The total number of 'genes' is also reported - and simply involves counting up the number of unique transcript identifier prefixes (without the _i isoform numbers).  When the 'gene' and 'transcript' identifiers differ, it's due to transcripts being reported as alternative isoforms for the same gene.  In our tiny example data set, we unfortunately do not reconstruct any alternative isoforms, and note that alternative splicing in this yeast species may be fairly rare. Tackling an insect or mammal transcriptome would be expected to yield many alternative isoforms.
 
 You'll also see 'Contig N50' values reported.  You'll remmeber from the earlier lectures on genome assembly that the 'N50 statistic indica
 tes that at least half of the assembled bases are in contigs of at least that contig length'.  We extend the N50 statistic to provide N40,
@@ -342,20 +337,50 @@ The output files will exist in a bowtie_out/ subdirectory.  You can look at the 
 
 Among the outputs, you should find a name-sorted bam file (where aligned reads are sorted by their name, instead of by their coordinate) called 'bowtie_out/bowtie_out.nameSorted.bam'.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories:
 
-Among the outputs, you should find a name-sorted bam file (where aligned reads are sorted by their name, instead of by their coordinate) called 'bowtie_out/bowtie_out.nameSorted.bam'.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories:
+Among the outputs, you should find a name-sorted bam file (where aligned reads are sorted by their name, instead of by their coordinate) called 'bowtie_out/bowtie_out.nameSorted.bam'.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories.
 
-    %  $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl \
-           bowtie_out/bowtie_out.nameSorted.bam
+First build a bowtie2 index for the Trinity assembly:
+
+    % bowtie2-build Trinity.fasta Trinity.fasta
+
+
+Next align the reads to the Trinity assembly and generate a readname-sorted bam file:
+
+    % bowtie2 --local --no-unal -x Trinity.fasta -q -1 left.100k.fastq -2 right.100k.fastq \
+            | samtools view -Sb - | samtools sort -no - - > bowtie2.nameSorted.bam
+
+.
+
+    [samopen] SAM header is present: 7719 sequences.
+    100000 reads; of these:
+     100000 (100.00%) were paired; of these:
+       1396 (1.40%) aligned concordantly 0 times
+      92183 (92.18%) aligned concordantly exactly 1 time
+      6421 (6.42%) aligned concordantly >1 times
+      ----
+      1396 pairs aligned concordantly 0 times; of these:
+       372 (26.65%) aligned discordantly 1 time
+      ----
+      1024 pairs aligned 0 times concordantly or discordantly; of these:
+      2048 mates make up the pairs; of these:
+        1483 (72.41%) aligned 0 times
+        314 (15.33%) aligned exactly 1 time
+        251 (12.26%) aligned >1 times
+    99.26% overall alignment rate
+
+
+
+    %  $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl bowtie2.nameSorted.bam 
 
 .
 
     #read_type	count	pct
-    proper_pairs	96611	97.38
-    improper_pairs	868	0.87
-    left_only	867	0.87
-    right_only	867	0.87
+    proper_pairs	98800	99.39
+    improper_pairs	311	0.31
+    left_only	187	0.19
+    right_only	108	0.11
     
-    Total aligned rnaseq fragments: 99213
+    Total aligned rnaseq fragments: 99406
 
 Generally, in a high quality assembly, you would expect to see at least ~70% and at least ~70% of the reads to exist as proper pairs. If you find a large number of 'improper_pairs', it generally indicates that both paired reads align to the assembly, but they align to different transcript contigs - which is usually the sign of a fractured assembly. In that case, deeper sequencing and assembly of more reads would be expected to lead to major improvements here.
 
