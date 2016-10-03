@@ -211,7 +211,7 @@ Note, the number of lines in this file includes the top line with column names, 
 
 Also included among these files is a heatmap 'diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf' as shown below, with transcripts clustered along the vertical axis and samples clustered along the horizontal axis.
 
-     % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.genes_vs_samples_heatmap.pdf
+View this heatmap from within your browser.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap.png" width=450 />
 
@@ -226,15 +226,13 @@ Using PtR, we can revise the heatmap view, adjusting the scaling to further brig
          --gene_dist euclidean --sample_dist euclidean \
           --heatmap --heatmap_scale_limits "-4,4"
 
-Examine which files were just generated via 'ls -ltr' and view the most recently generated heatmap pdf file:
-
-    %   xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
+Examine which files were just generated via 'ls -ltr' and view the most recently generated heatmap pdf file: 'diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf' (view it)
 
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
 
 
-Later (tomorrow) we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
+Later we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
 
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
