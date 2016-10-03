@@ -75,9 +75,7 @@ This should have generated pdf files, with one pdf report for each of your sampl
     -rw-r--r-- 1 brian brian    474434 Jun  1 19:26 GSNO.rep_compare.pdf
     -rw-r--r-- 1 brian brian    479867 Jun  1 19:26 ph8.rep_compare.pdf
 
-View each of these reports using 'xpdf'.  For example:
-
-    % xpdf wt37.rep_compare.pdf
+View each of these pdf-formatted reports in your browser.
 
 You should be viewing a multi-page pdf report file, where the views are in the following order:
 
@@ -105,9 +103,7 @@ One common way to compare the sample replicates in the context of all samples is
           -m Trinity_trans.counts.matrix -s samples.txt \
           --log2 --sample_cor_matrix
 
-This should generate a heatmap. (use 'ls -ltr' to find the name of the file, which should be 'Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf').  View it using xpdf:
-
-    % xpdf Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf
+This should generate a heatmap. (use 'ls -ltr' to find the name of the file, which should be 'Trinity_trans.counts.matrix.log2.sample_cor_matrix.pdf').  View it within the browser.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/sample_cor_heatmap.png" width=450 />
 
@@ -144,15 +140,15 @@ Examine the contents of the edgeR_trans/ directory.
 
 .
 
-    -rw-r--r-- 1 brian brian    998 Jun  1 20:26 Trinity_trans.counts.matrix.GSNO_vs_ph8.GSNO.vs.ph8.EdgeR.Rscript
-    -rw-r--r-- 1 brian brian 734806 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results
-    -rw-r--r-- 1 brian brian 159075 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results.MA_n_Volcano.pdf
-    -rw-r--r-- 1 brian brian   1002 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.GSNO.vs.wt37.EdgeR.Rscript
-    -rw-r--r-- 1 brian brian 736062 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results
-    -rw-r--r-- 1 brian brian 162921 Jun  1 20:27 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
-    -rw-r--r-- 1 brian brian    998 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.ph8.vs.wt37.EdgeR.Rscript
-    -rw-r--r-- 1 brian brian 740971 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results
-    -rw-r--r-- 1 brian brian 163615 Jun  1 20:27 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-rw-r-- 1 training training   1001 Oct  3 20:21 Trinity_trans.counts.matrix.GSNO_vs_ph8.GSNO.vs.ph8.EdgeR.Rscript
+    -rw-rw-r-- 1 training training 734806 Oct  3 20:21 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results
+    -rw-rw-r-- 1 training training 159075 Oct  3 20:22 Trinity_trans.counts.matrix.GSNO_vs_ph8.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-rw-r-- 1 training training   1005 Oct  3 20:22 Trinity_trans.counts.matrix.GSNO_vs_wt37.GSNO.vs.wt37.EdgeR.Rscript
+    -rw-rw-r-- 1 training training 736062 Oct  3 20:22 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results
+    -rw-rw-r-- 1 training training 162921 Oct  3 20:22 Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
+    -rw-rw-r-- 1 training training   1001 Oct  3 20:22 Trinity_trans.counts.matrix.ph8_vs_wt37.ph8.vs.wt37.EdgeR.Rscript
+    -rw-rw-r-- 1 training training 740971 Oct  3 20:22 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results
+    -rw-rw-r-- 1 training training 163615 Oct  3 20:22 Trinity_trans.counts.matrix.ph8_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
 
 
 The files '*.DE_results' contain the output from running EdgeR to identify differentially expressed transcripts in each of the pairwise sample comparisons.  Examine the format of one of the files, such as the results from comparing GSNO to wt37:
@@ -174,19 +170,14 @@ The files '*.DE_results' contain the output from running EdgeR to identify diffe
 
 These data include the log fold change (logFC), log counts per million (logCPM), P- value from an exact test, and false discovery rate (FDR).
 
-The EdgeR analysis above generated both MA and Volcano plots based on these data. Examine any of these like so:
-
-    %  xpdf edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf
+The EdgeR analysis above generated both MA and Volcano plots based on these data (eg. 'edgeR_trans/Trinity_trans.counts.matrix.GSNO_vs_wt37.edgeR.DE_results.MA_n_Volcano.pdf').  View these in your browser.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/MA_volcano_plot.png" width=450 />
 
 
 The red data points correspond to all those features that were identified as being significant with an FDR <= 0.05.
 
-
-
-Trinity facilitates analysis of these data, including scripts for extracting transcripts that are above some statistical significance (FDR thre
-shold) and fold-change in expression, and generating figures such as heatmaps and other useful plots, as described below.
+Trinity facilitates analysis of these data, including scripts for extracting transcripts that are above some statistical significance (FDR threshold) and fold-change in expression, and generating figures such as heatmaps and other useful plots, as described below.
 
 
 ## Extracting differentially expressed transcripts and generating heatmaps
