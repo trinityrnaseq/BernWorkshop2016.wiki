@@ -766,8 +766,7 @@ Try plotting the ExN50 statistics:
 
     % $TRINITY_HOME/util/misc/plot_ExN50_statistic.Rscript ExN50.stats
     
-    % xpdf ExN50.stats.plot.pdf
-
+The above command will generate a pdf file 'ExN50.stats.plot.pdf' containing the plot of N50 contig length vs. percent of expression data. View the pdf file within your browser via the apache link.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/ExN50_plot.png" width=600 />
 
@@ -783,15 +782,34 @@ You can see that as you sequence deeper, you'll end up with an assembly that has
 
 ### Using IGV to examine read support for assembled transcripts
 
-Every assembled transcript is only as valid as the reads that support it.  If you ever want to examine the read support for one of your favorite transcripts, you could do this using the IGV browser.  Earlier, when running RSEM to estimate transcript abundance, we generated a bam file containing the reads aligned to the assembled transcripts.  Launch IGV on these data like so:
+Every assembled transcript is only as valid as the reads that support it.  If you ever want to examine the read support for one of your favorite transcripts, you could do this using the IGV browser.  
 
-    % igv.sh -g `pwd`/Trinity.fasta `pwd`/wt37_rep1_rsem/wt37_rep1.bowtie.csorted.bam
+Try setting up IGV on your machine by visiting [the IGV website](http://software.broadinstitute.org/software/igv/download) and clicking on oen of the Java Web Start icons in the middle of the page.  For most of you, the 'Launch with 2GB' webstart button should be appropriate.
+
+Let's aim to view the earlier bowtie2-aligned reads to our Trinity assembly within IGV. IGV (like most other tools that view or otherwise analyze bam files) require a coordinate-sorted bam file (as opposed to the earlier name-sorted version).  Make a coordinate-sorted version like so:
+
+    %  samtools sort bowtie2.nameSorted.bam bowtie2.coordSorted
+
+and then index the file:
+
+    %  samtools index  bowtie2.coordSorted.bam
+
+Download the following data files from your apache link for viewing locally in IGV:
+
+*  Trinity.fasta
+*  Trinity.fasta.fai
+*  bowtie2.coordSorted.bam
+*  bowtie2.coordSorted.bam.bai
+
+>Note, if you do not find each of the files listed in your apache browser, try refreshing the page to get a fresh view.  Right-click each of the files and 'save as' to download them to your computer.
         
+Load in the 'Trinity.fasta' file as a 'genome' via the IGV 'Genomes'->'Load Genome from File' menu.
 
->Note, you could also launch IGV via clicking the icon on the desktop and then manually loading in the various input files via the menu, but that does take some time.  Launching it from the command line is rather straightforward and fast.
-
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/IGV_view.png" width=600 />
+Load in the 'bowtie2.coordSorted.bam' file via the IGV 'File'->'Load from File' menu. (Again, be sure this is the coordinate-sorted version and NOT the name-sorted version.)
 
 
 Take some time to familiarize yourself with IGV. Look at a few transcripts and consider the read support. View the reads as pairs to examine the paired-read linkages. 
 
+From your earlier expression data (counts matrix), try finding a highly expressed transcript and view alignments to it within IGV.
+
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/IGV_view.png" width=600 />
