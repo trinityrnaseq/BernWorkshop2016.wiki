@@ -111,7 +111,7 @@ This generates an html file containing views into the quality of the reads.  You
 
 You should see a report like so:  
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/fastqc_report.png" width=600 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/fastqc_report.png" width=600 />
 
 
 ## Quality trimming
@@ -142,7 +142,7 @@ Normally, after quality trimming, you would confirm the improved read quality st
     % /usr/local/bin/fastqc wt37_1.P.qtrim
 
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/fastqc_report_postTrimming.png" width=600 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/fastqc_report_postTrimming.png" width=600 />
 
 
 Note, in the context of running Trinity, it is not necessary that you manually run quality trimming on all of your reads.  Instead, there are options available in Trinity to include automated trimmomatic trimming as shown above (Trinity parameter --trimmomatic).
@@ -759,7 +759,7 @@ Try plotting the ExN50 statistics:
     % xpdf ExN50.stats.plot.pdf
 
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/ExN50_plot.png" width=600 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/ExN50_plot.png" width=600 />
 
 
 As you can see, the N50 value will tend to peak at a value higher than that computed using the entire data set.  With a high quality transcriptome assembly, the N50 value tends to peak at ~90% or higher amount of the expression data for a high quality assembly. Reporting the ExN50 contig length and corresponding Ex transcript count are more meaningful than reporting statistics based on the entire set of assembled transcripts.
@@ -780,7 +780,7 @@ Every assembled transcript is only as valid as the reads that support it.  If yo
 
 >Note, you could also launch IGV via clicking the icon on the desktop and then manually loading in the various input files via the menu, but that does take some time.  Launching it from the command line is rather straightforward and fast.
 
-<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/NaplesWorkshop2016/images/IGV_view.png" width=600 />
+<img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/IGV_view.png" width=600 />
 
 
 Take some time to familiarize yourself with IGV. Look at a few transcripts and consider the read support. View the reads as pairs to examine the paired-read linkages. 
