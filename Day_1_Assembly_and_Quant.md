@@ -320,24 +320,10 @@ We now move into the section containing more meaningful metrics for evaluating y
 
 #### Representation of reads
 
-A high quality transcriptome assembly is expected to have strong representation of the reads input to the assembler.  By aligning the RNA-Seq reads back to the transcriptome assembly, we can quantify read representation.  In Trinity, we have a script that will align each of the fastq files of the paired read set to the assembly separately, and then link up the pairs. This way, we can count the number of reads that are found as properly paired alignments in addition to those that align to separate contigs (improperly paired), in addition to those cases where only one of the paired reads (the left or the right read of the pair) aligns to a contig.  Run the following, which wraps the Bowtie software to do the read alignments:
+A high quality transcriptome assembly is expected to have strong representation of the reads input to the assembler.  By aligning the RNA-Seq reads back to the transcriptome assembly, we can quantify read representation.  In Trinity, we have a script that will count the number of reads that are found as properly paired alignments in addition to those that align to separate contigs (improperly paired), in addition to those cases where only one of the paired reads (the left or the right read of the pair) aligns to a contig.  Run the following, first using bowtie2 to generate alignments and then counting the number of reads according to alignment configurations:
 
 >Note, for the sake of time and compute resources, we'll run this on the small set of reads we extracted earlier, but normally you would run this on each of your sets of reads.
 
-    %  $TRINITY_HOME/util/bowtie_PE_separate_then_join.pl \
-          --target Trinity.fasta \
-          --seqType fq \
-          --left left.100k.fastq --right right.100k.fastq \
-          --aligner bowtie -- -p 2 --all --best --strata -m 300
-
-
-The output files will exist in a bowtie_out/ subdirectory.  You can look at the list of files generated like so:
-
-    %  ls -ltr bowtie_out/
-
-Among the outputs, you should find a name-sorted bam file (where aligned reads are sorted by their name, instead of by their coordinate) called 'bowtie_out/bowtie_out.nameSorted.bam'.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories:
-
-Among the outputs, you should find a name-sorted bam file (where aligned reads are sorted by their name, instead of by their coordinate) called 'bowtie_out/bowtie_out.nameSorted.bam'.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories.
 
 First build a bowtie2 index for the Trinity assembly:
 
@@ -370,7 +356,9 @@ Next align the reads to the Trinity assembly and generate a readname-sorted bam 
 
 
 
-    %  $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl bowtie2.nameSorted.bam 
+The output file generated above will be a single bam file 'bowtie2.nameSorted.bam', which has the reads sorted according to the read name.  Using this file and another script in the Trinity software suite, we can count the number of reads that correspond to the different alignment categories.
+
+  $TRINITY_HOME/util/SAM_nameSorted_to_uniq_count_stats.pl bowtie2.nameSorted.bam 
 
 .
 
