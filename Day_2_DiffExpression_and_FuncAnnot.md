@@ -592,16 +592,13 @@ We will explore TrinotateWeb functionality together as a group.
 
 
 
-
 ## Extract transcript clusters by expression profile by cutting the dendrogram
 
 Let's revisit the edgeR_trans/ directory and further explore the patterns of differentially expressed transcripts.
 
     % cd ~/workspace/edgeR_trans
 
-And take another look at the heatmap of clustered transcript expression profiles:
-
-    % xpdf diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf
+And take another look at the heatmap of clustered transcript expression profiles from within your browser (view file: "diffExpr.P1e-3_C2.matrix.log2.centered.dat.genes_vs_samples_heatmap.pdf")
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/DE_edgeR_trans_heatmap_brightened.png" width=450 />
  
@@ -612,10 +609,7 @@ Extract clusters of transcripts with similar expression profiles by cutting the 
     % $TRINITY_HOME/Analysis/DifferentialExpression/define_clusters_by_cutting_tree.pl \
            --Ptree 60 -R diffExpr.P1e-3_C2.matrix.RData
 
-This creates a directory containing the individual transcript clusters, including a pdf file that summarizes expression values for each cluster according to individual charts:
-
-
-     % xpdf diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/my_cluster_plots.pdf
+This creates a directory containing the individual transcript clusters, including a pdf file that summarizes expression values for each cluster according to individual charts.  From within your browser, visit the new subdirectory "diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60" and view the file "my_cluster_plots.pdf".
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/expression_clusters.part1.png" width=450 />
 
@@ -631,7 +625,7 @@ Import these clusters of transcripts into the Trinotate database like so:
           --analysis_name diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60 diffExpr.P1e-3_C2.matrix.RData.clusters_fixed_P_60/*matrix
 
 
-Now, if you restart your TrinotateWeb (see instructions from yesterday), you should find an entry for this set of clusters having been loaded and available for inspection.
+Now, if you revisit your TrinotateWeb portal, you should find an entry for this set of clusters having been loaded and available for inspection.
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/trinotate_expression_cluster_interface.png" width=600 />
 
@@ -688,6 +682,7 @@ Now, run GOseq on those transcripts that were defined as differentially expresse
           --matrix ../Trinity_trans.TMM.EXPR.matrix \
           --samples ../samples.txt \
           -P 1e-3 -C 2 \
+          --examine_GO_enrichment \
           --GO_annots Trinotate.xls.gene_ontology --gene_lengths Trinity.seqLengths
 
 
