@@ -525,8 +525,9 @@ Earlier, we generated large sets of tab-delimited files containg lots of data - 
 
 We should still be in our 'workspace/Trinotate' directory for the following.
 
-Load in the transcript expression data stored in the matrices we built earlier:
+Load in the transcript and gene-level expression data stored in the matrices we built earlier:
 
+    # load transcript expression data
     %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
             --sqlite Trinotate.sqlite \
             --transcript_mode \
@@ -534,32 +535,47 @@ Load in the transcript expression data stored in the matrices we built earlier:
             --count_matrix ../Trinity_trans.counts.matrix \
             --fpkm_matrix ../Trinity_trans.TMM.EXPR.matrix
 
-Import the DE results from our edgeR_trans/ directory:
+    # load gene expression data
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+            --sqlite Trinotate.sqlite \
+            --gene_mode \
+            --samples_file ../samples.txt \
+            --count_matrix ../Trinity_genes.counts.matrix \
+            --fpkm_matrix ../Trinity_genes.TMM.EXPR.matrix
 
+Import the DE results from our edgeR result directories:
+
+    # load transcript DE data:
     %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
            --sqlite Trinotate.sqlite \
            --transcript_mode \
            --samples_file ../samples.txt \
            --DE_dir ../edgeR_trans
 
+    # load gene DE data:
+    %  /usr/local/src/Trinotate/util/transcript_expression/import_expression_and_DE_results.pl \
+           --sqlite Trinotate.sqlite \
+           --gene_mode \
+           --samples_file ../samples.txt \
+           --DE_dir ../edgeR_genes
 
 At this point, the Trinotate database should be fully populated and ready to be used by TrinotateWeb.
 
 ### Launch and Surf TrinotateWeb
 
-TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as facebook).  Launch the mini webserver that drives the TrinotateWeb software like so:
+TrinotateWeb is web-based software and runs locally on the same hardware we've been running all our computes (as opposed to your typical websites that you visit regularly, such as Facebook).  
 
-    % /usr/local/src/Trinotate/run_TrinotateWebserver.pl your_assigned_port_number
+Visit your TrinotateWeb portal from your existing apache connection like so:
 
->Note, you'll be given an assigned port number and IP address for use with TrinotateWeb.
+    http://http://binfservapp05.unibe.ch:${YOUR_PORT_NUMBER}/cgi-bin
 
-Now, visit the following URL in Google Chrome: <http://your_assigned_IP_address:your_assigned_port_number/cgi-bin/index.cgi>
+    
 
 You should see a web form like so:
 
 <img src="https://raw.githubusercontent.com/wiki/trinityrnaseq/BernWorkshop2016/images/trinotateWeb_entrypoint.png" width=450 />
 
-In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/(your_username)/workspace/Trinotate/Trinotate.sqlite").  Click 'Submit'.
+In the text box, put the path to your Trinotate.sqlite database, as shown above ("/home/training/workspace/Trinotate/Trinotate.sqlite").  Click 'Submit'.
 
 You should now have TrinotateWeb running and serving the content in your Trinotate database:
 
