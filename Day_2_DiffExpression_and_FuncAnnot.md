@@ -237,7 +237,7 @@ Examine which files were just generated via 'ls -ltr' and view the most recently
 Later we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
 
 
-# Repeat DE analysis at the GENE level
+## Repeat the DE analysis at the GENE level
 
 Now let's repeat the same operations to compute differentially expressed genes.
 
@@ -262,11 +262,21 @@ Now run the differential expression analysis at the gene level, using the 'gene'
           --method edgeR \
           --output edgeR_genes
 
+Analyze the differential expression results similarly as earlier with the transcript-level data:
+
+    %   cd edgeR_genes/
+
+    %  $TRINITY_HOME/Analysis/DifferentialExpression/analyze_diff_expr.pl \
+          --matrix ../Trinity_genes.TMM.EXPR.matrix \
+          --samples ../samples.txt \
+          -P 1e-3 -C 2 
+
+Feel free to examine the various files generated here and visualize the various pdf files as before.  Later, we'll be importing these data into our TrinotateWeb visualization tool for more interactive exploration.
+
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
 
-Now we have a bunch of transcript sequences and have identified some subset of them that appear to be biologically interesting in that they're 
-differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more about Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
+Now we have a bunch of transcript sequences and have identified some subset of them that appear to be biologically interesting in that they're differentially expressed between our two conditions - but we don't really know what they are or what biological functions they might represent.  We can explore their potential functions by functionally annotating them using our Trinotate software and analysis protocol.  To learn more about Trinotate, you can visit the [Trinotate website](http://trinotate.github.io/).
 
 Let's make sure that we're back in our 'workspace' directory:
 
