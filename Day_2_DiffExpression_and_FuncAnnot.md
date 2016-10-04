@@ -16,6 +16,8 @@ Now edit file 'samples.txt' to contain the tab-delimited 2-column format:
 
     sample_name    unique_replicate_name
 
+>Note, there are several text editors installed for use including nano, vim, and emacs.  The 'nano' utility is the simplest, while the others are more expert-friendly.
+
 and it should look like so:
 
     % cat samples.txt
@@ -233,6 +235,32 @@ Examine which files were just generated via 'ls -ltr' and view the most recently
 
 
 Later we'll explore how we can identify the transcripts that cluster according to different expression profiles across these samples, and what biological functions they represent.
+
+
+# Repeat DE analysis at the GENE level
+
+Now let's repeat the same operations to compute differentially expressed genes.
+
+Change your directory back to your workspace:
+
+    % cd ~/workspace
+
+and verify your location:
+
+    % pwd
+
+.
+
+   /home/training/workspace
+
+
+Now run the differential expression analysis at the gene level, using the 'gene' counts matrix as input.
+
+    %  $TRINITY_HOME/Analysis/DifferentialExpression/run_DE_analysis.pl \
+          --matrix Trinity_genes.counts.matrix \
+          --samples_file samples.txt \
+          --method edgeR \
+          --output edgeR_genes
 
 
 # Functional annotation of transcripts and identified coding regions using Trinotate and TransDecoder
