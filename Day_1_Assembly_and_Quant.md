@@ -16,27 +16,12 @@ The data exist on this directory:
 
     % ls ~/shared_ro/rnaseq_data/
 
-    wt37_rep1_1.fastq
-    wt37_rep1_2.fastq
-    wt37_rep2_1.fastq
-    wt37_rep2_2.fastq
-    wt37_rep3_1.fastq
-    wt37_rep3_2.fastq
-
-    GSNO_rep1_1.fastq
-    GSNO_rep1_2.fastq
-    GSNO_rep2_1.fastq
-    GSNO_rep2_2.fastq
-    GSNO_rep3_1.fastq
-    GSNO_rep3_2.fastq
-
-    ph8_rep1_1.fastq
-    ph8_rep1_2.fastq
-    ph8_rep2_1.fastq
-    ph8_rep2_2.fastq
-    ph8_rep3_1.fastq
-    ph8_rep3_2.fastq
-
+    GSNO_rep1_1.fastq  ph8_rep1_1.fastq  wt37_rep1_1.fastq
+    GSNO_rep1_2.fastq  ph8_rep1_2.fastq  wt37_rep1_2.fastq
+    GSNO_rep2_1.fastq  ph8_rep2_1.fastq  wt37_rep2_1.fastq
+    GSNO_rep2_2.fastq  ph8_rep2_2.fastq  wt37_rep2_2.fastq
+    GSNO_rep3_1.fastq  ph8_rep3_1.fastq  wt37_rep3_1.fastq
+    GSNO_rep3_2.fastq  ph8_rep3_2.fastq  wt37_rep3_2.fast
 
 These are paired-end rna-seq data corresponding to 3 conditions for growing Candida glabrata:  Wildtype (wt), alkaline conditions (ph8) and nitrosative challenge (GSNO).  2M reads were sampled from the original data sets (containing >20M PE reads each).  Each of the three samples has three biological replicates. 
 
@@ -83,10 +68,18 @@ For most of the workshop, we will be using these fastq files.
 
 For convenience, we'll use the TRINITY_HOME environmental variable that points to the directory where Trinity is installed: 
 
-    %  echo $TRINITY_HOME
+    %  export TRINITY_HOME=/usr/local/src/trinityrnaseq-2.2.0
+
+and now verify that the setting took hold:
+
+    % echo $TRINITY_HOME
+
 .
 
     /usr/local/src/trinityrnaseq-2.2.0
+
+
+
 
 ## Read Quality Assessment
 
@@ -368,6 +361,8 @@ The output file generated above will be a single bam file 'bowtie2.nameSorted.ba
     
     Total aligned rnaseq fragments: 99406
 
+>Note, if your numbers are not exactly identical to the above, they should be very close. No worries.
+
 Generally, in a high quality assembly, you would expect to see at least ~70% and at least ~70% of the reads to exist as proper pairs. If you find a large number of 'improper_pairs', it generally indicates that both paired reads align to the assembly, but they align to different transcript contigs - which is usually the sign of a fractured assembly. In that case, deeper sequencing and assembly of more reads would be expected to lead to major improvements here.
 
 
@@ -537,7 +532,6 @@ Abundance estimates for wt37_rep2:
              --trinity_mode  \
              --output_dir wt37_rep2_kallisto
        
-
 
 Abundance estimates for wt37_rep3:
 
@@ -790,9 +784,13 @@ Let's aim to view the earlier bowtie2-aligned reads to our Trinity assembly with
 
     %  samtools sort bowtie2.nameSorted.bam bowtie2.coordSorted
 
-and then index the file:
+and then index the bam file (generating a corresponding .bai file):
 
     %  samtools index  bowtie2.coordSorted.bam
+
+also index the fasta file (generating a corresponding .fai file) using a different command:
+
+   % samtools faidx Trinity.fasta
 
 Download the following data files from your apache link for viewing locally in IGV:
 
