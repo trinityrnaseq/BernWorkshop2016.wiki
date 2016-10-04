@@ -705,6 +705,25 @@ We use the TMM-normalized expression matrix when plotting expression values in h
 
 
 
+In addition to the transcript count matrix we created earlier, let's now create a 'gene' level counts matrix like so:
+
+ % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl \
+        --est_method kallisto  --out_prefix Trinity_genes \
+        --name_sample_by_basedir \
+        wt37_rep1_kallisto/abundance.tsv.genes \
+        wt37_rep2_kallisto/abundance.tsv.genes \
+        wt37_rep3_kallisto/abundance.tsv.genes \
+        GSNO_rep1_kallisto/abundance.tsv.genes \
+        GSNO_rep2_kallisto/abundance.tsv.genes \
+        GSNO_rep3_kallisto/abundance.tsv.genes \
+        ph8_rep1_kallisto/abundance.tsv.genes \
+        ph8_rep2_kallisto/abundance.tsv.genes \
+        ph8_rep3_kallisto/abundance.tsv.genes
+
+You should now find files 'Trinity_genes.counts.matrix' and 'Trinity_genes.TMM.EXPR.matrix' in your workspace area.  We'll use these later when we perform differential expression analysis at both the transcript and at the gene levels separately.
+
+
+
 ### Another look at assembly quality statistics: ExN50
 
 Although we outline above several of the reasons for why the contig N50 statistic is not a useful metric of assembly quality, below we describe the use of an alternative statistic - the ExN50 value, which we assert is more useful in assessing the quality of the transcriptome assembly. The ExN50 indicates the N50 contig statistic (as earlier) but restricted to the top most highly expressed transcripts.  Compute it like so:
