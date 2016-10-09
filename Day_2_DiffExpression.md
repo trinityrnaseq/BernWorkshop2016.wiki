@@ -251,7 +251,7 @@ and verify your location:
 
 .
 
-   /home/training/workspace
+    /home/training/workspace
 
 
 Now run the differential expression analysis at the gene level, using the 'gene' counts matrix as input.
