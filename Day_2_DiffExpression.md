@@ -273,4 +273,4 @@ Analyze the differential expression results for the genes similarly as you did e
 
 Feel free to examine the various files generated here and visualize the various pdf files as before (hint: go to your apache view and click on the new pdf files).  Later, we'll be importing these data into our TrinotateWeb visualization tool for more interactive exploration.
 
-
+At this point, you've completed all your identification of statistically significant differentially expressed transcripts and genes.  In the next section, we'll study these data by exploring the potential biological functions of these transcripts.
