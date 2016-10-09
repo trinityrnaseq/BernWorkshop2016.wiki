@@ -418,7 +418,7 @@ See which files were just generated as a result:
 
     % ls -ltr
 
-and view each to see if there's anything interesting. 
+You should see GOseq.enriched and GOseq.depleted files for each of the sets of significantly upregulated transcripts.  If the set of upregulated transcripts is functionally enriched for certain Gene Ontology terms, they'll be reported in the .enriched file with significant enrichment FDR values.  If that same set of upregulated transcripts happens to be significantly depleted for certain functions, these functions will be identified in the corresponding .depleted file. 
 
 In the [Linde et al. "Defining the transcriptomic landscape of Candida glabrata by RNA-Seq" paper](http://nar.oxfordjournals.org/content/43/3/1392.long) they mention "Within the GO category ‘heme binding’, 11 of 20 genes are DEGs (adjusted P-value = 6.19 × 10−3) indicating that C. glabrata cells reorder their iron homoeostasis in response to pH changes."  
 
