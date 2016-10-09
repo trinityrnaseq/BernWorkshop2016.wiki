@@ -402,7 +402,7 @@ and then index the bam file (generating a corresponding .bai file):
 
 also index the fasta file (generating a corresponding .fai file) using a different command:
 
-   % samtools faidx Trinity.fasta
+    % samtools faidx Trinity.fasta
 
 Download the following data files from your apache link for viewing locally in IGV:
 
