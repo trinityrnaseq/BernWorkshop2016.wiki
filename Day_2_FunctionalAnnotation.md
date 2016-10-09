@@ -330,6 +330,10 @@ The transcript expression profile clustering on the left side of the heatmap def
 
 Extract clusters of transcripts with similar expression profiles by cutting the transcript cluster dendrogram at a given percent of its height (ex. 60%), like so:
 
+    # first, let's again make sure the TRINITY_HOME env var is set to the installation path.
+    %  export TRINITY_HOME=/usr/local/src/trinityrnaseq-2.2.0/
+
+    # and now cut the tree into clusters:
     % $TRINITY_HOME/Analysis/DifferentialExpression/define_clusters_by_cutting_tree.pl \
            --Ptree 60 -R diffExpr.P1e-3_C2.matrix.RData
 
