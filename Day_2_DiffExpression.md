@@ -251,7 +251,7 @@ and verify your location:
 
 .
 
-   /home/training/workspace
+    /home/training/workspace
 
 
 Now run the differential expression analysis at the gene level, using the 'gene' counts matrix as input.
@@ -262,7 +262,7 @@ Now run the differential expression analysis at the gene level, using the 'gene'
           --method edgeR \
           --output edgeR_genes
 
-Analyze the differential expression results similarly as earlier with the transcript-level data:
+Analyze the differential expression results for the genes similarly as you did earlier with the transcript-level data:
 
     %   cd edgeR_genes/
 
@@ -271,6 +271,6 @@ Analyze the differential expression results similarly as earlier with the transc
           --samples ../samples.txt \
           -P 1e-3 -C 2 
 
-Feel free to examine the various files generated here and visualize the various pdf files as before.  Later, we'll be importing these data into our TrinotateWeb visualization tool for more interactive exploration.
+Feel free to examine the various files generated here and visualize the various pdf files as before (hint: go to your apache view and click on the new pdf files).  Later, we'll be importing these data into our TrinotateWeb visualization tool for more interactive exploration.
 
-
+At this point, you've completed all your identification of statistically significant differentially expressed transcripts and genes.  In the next section, we'll study these data by exploring the potential biological functions of these transcripts.

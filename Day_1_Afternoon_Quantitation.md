@@ -300,7 +300,7 @@ We use the TMM-normalized expression matrix when plotting expression values in h
 
 In addition to the transcript count matrix we created earlier, let's now create a 'gene' level counts matrix like so:
 
- % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl \
+    % $TRINITY_HOME/util/abundance_estimates_to_matrix.pl \
         --est_method kallisto  --out_prefix Trinity_genes \
         --name_sample_by_basedir \
         wt37_rep1_kallisto/abundance.tsv.genes \
@@ -402,7 +402,7 @@ and then index the bam file (generating a corresponding .bai file):
 
 also index the fasta file (generating a corresponding .fai file) using a different command:
 
-   % samtools faidx Trinity.fasta
+    % samtools faidx Trinity.fasta
 
 Download the following data files from your apache link for viewing locally in IGV:
 
